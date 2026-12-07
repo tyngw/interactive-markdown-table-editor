@@ -36,5 +36,14 @@ verify-core-module.js
 test-*.md
 console.log
 
+# ローカルの検証ログとテストレポートを配布物から除外
+ci.log
+.nyc_output/**
+coverage/**
+webview-react/coverage/**
+playwright-report/**
+test-results/**
+eslint.config.cjs
+
 # 元のwebviewファイルを除外（React版のみ使用）
 webview/**

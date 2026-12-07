@@ -51,18 +51,8 @@ suite('VS Code Extension Tests', () => {
 
     test('Should be able to execute openEditor command with document', async () => {
         const document = await vscode.workspace.openTextDocument(testFile);
-        const editor = await vscode.window.showTextDocument(document);
-        
-        try {
-            // Command execution attempt
-            // Note: May not work in headless mode, but should not throw
-            const result = await vscode.commands.executeCommand('markdownTableEditor.openEditor');
-            assert.ok(true, 'openEditor command should execute');
-        } catch (e) {
-            // In headless environment, command may not fully execute
-            // but being registered is what we verify
-            assert.ok(true, 'Command execution attempted');
-        }
+        await vscode.window.showTextDocument(document);
+        await vscode.commands.executeCommand('markdownTableEditor.openEditor');
     }).timeout(10000);
 
     test('Markdown file operations should work', async () => {

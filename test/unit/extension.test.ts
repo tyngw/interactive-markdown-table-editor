@@ -14,6 +14,7 @@ suite('extension Test Suite', () => {
 
     test('activate should not throw', () => {
         const ext = require('../../src/extension');
+        const { CommandRegistrar } = require('../../src/activation/commandRegistrar');
         // モック ExtensionContext を作成
         const mockContext: any = {
             subscriptions: [],
@@ -84,9 +85,17 @@ suite('extension Test Suite', () => {
             }
         };
 
-        assert.doesNotThrow(() => {
-            ext.activate(mockContext);
-        });
+        // VS Code 上では実際の拡張機能が同じコマンドを登録済みのため、単体テストでは登録の呼び出しを確認する。
+        const register = CommandRegistrar.prototype.register;
+        let commandsRegistered = false;
+        CommandRegistrar.prototype.register = () => { commandsRegistered = true; };
+        try {
+            assert.doesNotThrow(() => ext.activate(mockContext));
+            assert.strictEqual(commandsRegistered, true);
+        } finally {
+            CommandRegistrar.prototype.register = register;
+            mockContext.subscriptions.forEach((subscription: vscode.Disposable) => subscription.dispose());
+        }
     });
 
     test('deactivate should not throw', () => {

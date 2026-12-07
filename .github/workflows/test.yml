@@ -17,7 +17,8 @@ on:
 jobs:
   test:
     name: Run tests
-    runs-on: ubuntu-latest
+    # Playwright 1.57 の依存パッケージが用意されている Ubuntu を使用する。
+    runs-on: ubuntu-24.04
     # Dependabotのみ pull_request_target でテストを実行
     if: github.actor == 'dependabot[bot]' || github.event_name != 'pull_request_target'
     steps:
@@ -25,10 +26,10 @@ jobs:
         with:
           ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.ref || github.ref }}
 
-      - name: Use Node.js 20
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install root dependencies

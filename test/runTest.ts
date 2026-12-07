@@ -6,7 +6,7 @@ import { runTests } from '@vscode/test-electron';
 async function main() {
     try {
         // The folder containing the Extension Manifest package.json
-        const extensionDevelopmentPath = path.resolve(__dirname, '../');
+        const extensionDevelopmentPath = path.resolve(__dirname, '../..');
 
         // Minimal launch args for testing
         const launchArgs = ['--disable-extensions'];
