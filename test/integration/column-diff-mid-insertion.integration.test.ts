@@ -10,9 +10,9 @@ import {
 } from '../../src/gitDiffUtils';
 import type { RowGitDiff } from '../../src/gitDiffUtils';
 
-describe('Column Diff Mid-Insertion Integration Tests', () => {
-    describe('detectColumnDiff with real table headers', () => {
-        it('中間に1列追加された場合、addedColumnsに正しいインデックスが含まれる', () => {
+suite('Column Diff Mid-Insertion Integration Tests', () => {
+    suite('detectColumnDiff with real table headers', () => {
+        test('中間に1列追加された場合、addedColumnsに正しいインデックスが含まれる', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'X', 'C'];  // Bの後にXが追加された
             const oldColumnCount = 3;  // A, B, C
@@ -25,7 +25,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.oldColumnCount, 3);
         });
 
-        it('中間から1列削除された場合、deletedColumnsに正しいインデックスが含まれる', () => {
+        test('中間から1列削除された場合、deletedColumnsに正しいインデックスが含まれる', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'C'];  // Bが削除された
             const oldColumnCount = 3;  // A, B, C
@@ -38,7 +38,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.oldColumnCount, 3);
         });
 
-        it('先頭に1列追加された場合、addedColumnsに0が含まれる', () => {
+        test('先頭に1列追加された場合、addedColumnsに0が含まれる', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['X', 'A', 'B', 'C'];  // 先頭にXが追加
             const oldColumnCount = 3;
@@ -49,7 +49,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.addedColumns.includes(0), true, 'addedColumns should include index 0');
         });
 
-        it('末尾に1列追加された場合、addedColumnsに最後のインデックスが含まれる', () => {
+        test('末尾に1列追加された場合、addedColumnsに最後のインデックスが含まれる', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'C', 'X'];  // 末尾にXが追加
             const oldColumnCount = 3;
@@ -60,7 +60,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.addedColumns.includes(3), true, 'addedColumns should include index 3');
         });
 
-        it('複数列が中間に追加された場合、すべてのインデックスが含まれる', () => {
+        test('複数列が中間に追加された場合、すべてのインデックスが含まれる', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'X', 'Y', 'B', 'C'];  // Aの後にX, Yが追加
             const oldColumnCount = 3;
@@ -72,7 +72,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.ok(result.addedColumns.includes(2), 'Should include index 2');
         });
 
-        it('mappingが正しく生成される（中間列追加）', () => {
+        test('mappingが正しく生成される（中間列追加）', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'X', 'C'];
             const oldColumnCount = 3;
@@ -85,7 +85,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.mapping![2], 3, 'C: old[2] -> new[3]');
         });
 
-        it('mappingが正しく生成される（中間列削除）', () => {
+        test('mappingが正しく生成される（中間列削除）', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'C'];
             const oldColumnCount = 3;  // A, B, C
@@ -98,7 +98,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.mapping![2], 1, 'C: old[2] -> new[1]');
         });
 
-        it('positionsに詳細情報が含まれる（中間列追加）', () => {
+        test('positionsに詳細情報が含まれる（中間列追加）', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'X', 'C'];
             const oldColumnCount = 3;
@@ -112,7 +112,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.ok(addedPos!.confidence > 0, 'Should have confidence value');
         });
 
-        it('positionsに詳細情報が含まれる（中間列削除）', () => {
+        test('positionsに詳細情報が含まれる（中間列削除）', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'C'];
             const oldColumnCount = 3;
@@ -124,7 +124,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(removedPositions.length >= 1, true, 'Should have at least one removed position');
         });
 
-        it('heuristicsに使用した検出手法が記録される', () => {
+        test('heuristicsに使用した検出手法が記録される', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'X', 'C'];
             const oldColumnCount = 3;
@@ -135,7 +135,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.ok(result.heuristics!.length > 0, 'Should have at least one heuristic');
         });
 
-        it('列数が同じでヘッダが一致する場合、changeType=none', () => {
+        test('列数が同じでヘッダが一致する場合、changeType=none', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['A', 'B', 'C'];
             const oldColumnCount = 3;
@@ -147,7 +147,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.deletedColumns.length, 0);
         });
 
-        it('ヘッダなし（undefinedまたは空配列）の場合、フォールバックロジックが動作', () => {
+        test('ヘッダなし（undefinedまたは空配列）の場合、フォールバックロジックが動作', () => {
             const gitDiff: RowGitDiff[] = [];
             const oldColumnCount = 3;
 
@@ -159,7 +159,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.ok(result2, 'Should return result with empty headers array');
         });
 
-        it('大文字小文字の違いを正規化して検出', () => {
+        test('大文字小文字の違いを正規化して検出', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['Name', 'age', 'CITY'];  // ageが小文字
             const oldColumnCount = 3;  // Name, Age, City
@@ -170,7 +170,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.strictEqual(result.changeType, 'none');
         });
 
-        it('空白の違いを正規化して検出', () => {
+        test('空白の違いを正規化して検出', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['First  Name', 'Last   Name'];  // 余分な空白
             const oldColumnCount = 2;  // "First Name", "Last Name"
@@ -182,8 +182,8 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
         });
     });
 
-    describe('Enhanced detection with data rows', () => {
-        it('データ行を使ったサンプリング補正が適用される', () => {
+    suite('Enhanced detection with data rows', () => {
+        test('データ行を使ったサンプリング補正が適用される', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['Name', 'Age', 'Country', 'City'];  // Countryが追加
             const oldColumnCount = 3;
@@ -194,7 +194,7 @@ describe('Column Diff Mid-Insertion Integration Tests', () => {
             assert.ok(result.addedColumns.includes(2), 'Country should be added at index 2');
         });
 
-        it('ファジーマッチングで列名変更を検出', () => {
+        test('ファジーマッチングで列名変更を検出', () => {
             const gitDiff: RowGitDiff[] = [];
             const newHeaders = ['Name', 'Ages', 'City'];  // Age -> Ages
             const oldColumnCount = 3;

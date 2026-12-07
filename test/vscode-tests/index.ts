@@ -3,7 +3,7 @@
 
 import * as path from 'path';
 import Mocha from 'mocha';
-import { GlobSync } from 'glob';
+import { globSync } from 'glob';
 
 export function run(): Promise<void> {
     // NYC coverage instrumentation hook
@@ -69,14 +69,14 @@ export function run(): Promise<void> {
     return new Promise((c, e) => {
         try {
             // Get all test files under vscode-tests
-            const globber = new GlobSync('**/**.test.js', { cwd: testsRoot });
-            const files = globber.found;
+            const files = globSync('**/**.test.js', { cwd: testsRoot }).sort();
 
             // Also include unit tests (compiled JS) so unit tests run inside the
             // VS Code extension test host where `vscode` module is available.
             const unitRoot = path.resolve(__dirname, '..', 'unit');
-            const unitGlobber = new GlobSync('**/**.test.js', { cwd: unitRoot });
-            const unitFiles = unitGlobber.found.map((f: string) => path.resolve(unitRoot, f));
+            const unitFiles = globSync('**/**.test.js', { cwd: unitRoot })
+                .sort()
+                .map(file => path.resolve(unitRoot, file));
 
             // Add files to the test suite (vscode-tests first, then unit tests)
             files.forEach((f: string) => mocha.addFile(path.resolve(testsRoot, f)));

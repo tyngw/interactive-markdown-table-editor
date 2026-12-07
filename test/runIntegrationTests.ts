@@ -5,8 +5,8 @@ async function main() {
     try {
         console.log('Running integration and E2E tests...');
         
-        // The folder containing the Extension Manifest package.json
-        const extensionDevelopmentPath = path.resolve(__dirname, '../');
+        // コンパイル後の out/test から拡張機能のマニフェストがあるルートを指定する。
+        const extensionDevelopmentPath = path.resolve(__dirname, '../..');
 
         // Run integration tests
         const integrationTestsPath = path.resolve(__dirname, 'integration');
